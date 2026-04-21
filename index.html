@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão Comercial Pro | Sistema de Vendas</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1556742393-d75f468bfcb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 2.2em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9em;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #667eea;
+    display: inline-block;
+    font-size: 1.5em;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.resumo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.resumo-item:last-child {
+    border-bottom: none;
+}
+
+.resumo-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.resumo-valor {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.produto-item {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.produto-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.produto-info {
+    flex: 1;
+}
+
+.produto-nome {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1em;
+}
+
+.produto-preco {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.produto-estoque {
+    color: #28a745;
+    font-size: 0.85em;
+    margin-top: 3px;
+}
+
+.produto-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.produto-actions button {
+    width: auto;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.venda-item {
+    background: #f8f9fa;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.venda-data {
+    color: #666;
+    font-size: 0.8em;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🏪 Gestão Comercial Pro</h1>
+    <p>Sistema inteligente de controle de vendas e estoque</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>📦 Cadastrar Produto</h2>
+    <div class="input-group">
+        <label>Nome do produto</label>
+        <input type="text" id="nome" placeholder="Ex: Notebook, Camiseta, Café...">
+    </div>
+    <div class="input-group">
+        <label>Preço (€)</label>
+        <input type="number" id="preco" placeholder="0.00" step="0.01">
+    </div>
+    <div class="input-group">
+        <label>Quantidade em estoque</label>
+        <input type="number" id="estoque" placeholder="0">
+    </div>
+    <button onclick="salvarProduto()">💾 Salvar Produto</button>
+</div>
+
+<div class="card">
+    <h2>💰 Registrar Venda</h2>
+    <div class="input-group">
+        <label>Selecionar produto</label>
+        <select id="produtoVenda">
+            <option value="">-- Selecione um produto --</option>
+        </select>
+    </div>
+    <div class="input-group">
+        <label>Quantidade</label>
+        <input type="number" id="quantidadeVenda" placeholder="1" min="1" value="1">
+    </div>
+    <button onclick="fazerVenda()">💵 Efetuar Venda</button>
+    
+    <div style="margin-top: 20px;">
+        <h3 style="margin-bottom: 10px;">📋 Últimas Vendas</h3>
+        <div id="ultimasVendas"></div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📊 Resumo Financeiro</h2>
+    <div class="resumo-item">
+        <span class="resumo-label">💰 Total em caixa:</span>
+        <span class="resumo-valor" id="caixa">0.00 €</span>
+    </div>
+    <div class="resumo-item">
+        <span class="resumo-label">📦 Total de produtos:</span>
+        <span class="resumo-valor" id="totalProdutos">0</span>
+    </div>
+    <div class="resumo-item">
+        <span class="resumo-label">🔄 Total de vendas:</span>
+        <span class="resumo-valor" id="totalVendas">0</span>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="valorMedio">0 €</div>
+            <div class="stat-label">Ticket médio</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="itensVendidos">0</div>
+            <div class="stat-label">Itens vendidos</div>
+        </div>
+    </div>
+    
+    <button onclick="limparHistorico()" class="btn-danger" style="margin-top: 15px;">🗑️ Limpar Histórico</button>
+</div>
+
+<div class="card">
+    <h2>📋 Produtos em Estoque</h2>
+    <div id="listaProdutos"></div>
+    <button onclick="exportarRelatorio()" class="btn-warning" style="margin-top: 15px;">📄 Exportar Relatório</button>
+</div>
+
+</div>
+
+<script>
+let produtos = [];
+let caixa = 0;
+let historicoVendas = [];
+let totalVendasRealizadas = 0;
+let itensVendidosTotal = 0;
+
+// Carregar dados salvos
+function carregarDados() {
+    const saved = localStorage.getItem('gestaoComercial');
+    if (saved) {
+        const data = JSON.parse(saved);
+        produtos = data.produtos || [];
+        caixa = data.caixa || 0;
+        historicoVendas = data.historicoVendas || [];
+        totalVendasRealizadas = data.totalVendasRealizadas || 0;
+        itensVendidosTotal = data.itensVendidosTotal || 0;
+    }
+    atualizarTudo();
+}
+
+function salvarDados() {
+    const data = {
+        produtos,
+        caixa,
+        historicoVendas,
+        totalVendasRealizadas,
+        itensVendidosTotal
+    };
+    localStorage.setItem('gestaoComercial', JSON.stringify(data));
+}
+
+function salvarProduto() {
+    let nome = document.getElementById('nome').value.trim();
+    let preco = parseFloat(document.getElementById('preco').value);
+    let estoque = parseInt(document.getElementById('estoque').value);
+    
+    if (!nome) {
+        alert('Por favor, informe o nome do produto!');
+        return;
+    }
+    
+    if (isNaN(preco) || preco <= 0) {
+        alert('Por favor, informe um preço válido!');
+        return;
+    }
+    
+    if (isNaN(estoque) || estoque < 0) {
+        alert('Por favor, informe um estoque válido!');
+        return;
+    }
+    
+    produtos.push({ 
+        id: Date.now(),
+        nome, 
+        preco, 
+        estoque,
+        dataCadastro: new Date().toLocaleString()
+    });
+    
+    document.getElementById('nome').value = '';
+    document.getElementById('preco').value = '';
+    document.getElementById('estoque').value = '';
+    
+    salvarDados();
+    atualizarTudo();
+    alert(`✅ Produto "${nome}" cadastrado com sucesso!`);
+}
+
+function fazerVenda() {
+    const produtoSelect = document.getElementById('produtoVenda');
+    const produtoId = parseInt(produtoSelect.value);
+    const quantidade = parseInt(document.getElementById('quantidadeVenda').value);
+    
+    if (!produtoId) {
+        alert('Por favor, selecione um produto!');
+        return;
+    }
+    
+    if (isNaN(quantidade) || quantidade <= 0) {
+        alert('Por favor, informe uma quantidade válida!');
+        return;
+    }
+    
+    const produto = produtos.find(p => p.id === produtoId);
+    
+    if (!produto) {
+        alert('Produto não encontrado!');
+        return;
+    }
+    
+    if (produto.estoque < quantidade) {
+        alert(`Estoque insuficiente! Disponível: ${produto.estoque} unidades`);
+        return;
+    }
+    
+    const valorVenda = produto.preco * quantidade;
+    caixa += valorVenda;
+    produto.estoque -= quantidade;
+    
+    const venda = {
+        id: Date.now(),
+        produtoNome: produto.nome,
+        quantidade: quantidade,
+        valor: valorVenda,
+        data: new Date().toLocaleString(),
+        precoUnitario: produto.preco
+    };
+    
+    historicoVendas.unshift(venda);
+    totalVendasRealizadas++;
+    itensVendidosTotal += quantidade;
+    
+    document.getElementById('quantidadeVenda').value = '1';
+    produtoSelect.value = '';
+    
+    salvarDados();
+    atualizarTudo();
+    alert(`✅ Venda realizada! Total: ${valorVenda.toFixed(2)} €`);
+}
+
+function excluirProduto(id) {
+    if (confirm('Tem certeza que deseja excluir este produto?')) {
+        produtos = produtos.filter(p => p.id !== id);
+        salvarDados();
+        atualizarTudo();
+    }
+}
+
+function limparHistorico() {
+    if (confirm('⚠️ Isso irá limpar todo o histórico de vendas e zerar o caixa. Continuar?')) {
+        caixa = 0;
+        historicoVendas = [];
+        totalVendasRealizadas = 0;
+        itensVendidosTotal = 0;
+        salvarDados();
+        atualizarTudo();
+        alert('Histórico limpo com sucesso!');
+    }
+}
+
+function exportarRelatorio() {
+    const relatorio = {
+        data: new Date().toLocaleString(),
+        totalCaixa: caixa,
+        totalProdutos: produtos.length,
+        totalVendas: totalVendasRealizadas,
+        itensVendidos: itensVendidosTotal,
+        ticketMedio: totalVendasRealizadas > 0 ? (caixa / totalVendasRealizadas).toFixed(2) : 0,
+        produtos: produtos,
+        historicoVendas: historicoVendas
+    };
+    
+    const dataStr = JSON.stringify(relatorio, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+    const exportFileDefaultName = `relatorio_gestao_${new Date().toISOString().slice(0,19)}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+    
+    alert('📄 Relatório exportado com sucesso!');
+}
+
+function atualizarSelectProdutos() {
+    const select = document.getElementById('produtoVenda');
+    select.innerHTML = '<option value="">-- Selecione um produto --</option>';
+    
+    produtos.forEach(produto => {
+        if (produto.estoque > 0) {
+            const option = document.createElement('option');
+            option.value = produto.id;
+            option.textContent = `${produto.nome} - ${produto.preco.toFixed(2)}€ (${produto.estoque} unid.)`;
+            select.appendChild(option);
+        }
+    });
+}
+
+function atualizarListaProdutos() {
+    const listaDiv = document.getElementById('listaProdutos');
+    
+    if (produtos.length === 0) {
+        listaDiv.innerHTML = '<p style="color: #999; text-align: center;">Nenhum produto cadastrado</p>';
+        return;
+    }
+    
+    listaDiv.innerHTML = '';
+    produtos.forEach(produto => {
+        const produtoDiv = document.createElement('div');
+        produtoDiv.className = 'produto-item';
+        
+        produtoDiv.innerHTML = `
+            <div class="produto-info">
+                <div class="produto-nome">${produto.nome}</div>
+                <div class="produto-preco">${produto.preco.toFixed(2)} €</div>
+                <div class="produto-estoque">📦 Estoque: ${produto.estoque} unidades</div>
+                <div style="font-size: 0.7em; color: #999;">Cadastro: ${produto.dataCadastro || 'N/A'}</div>
+            </div>
+            <div class="produto-actions">
+                <button onclick="excluirProduto(${produto.id})" class="btn-danger" style="padding: 5px 10px;">🗑️</button>
+            </div>
+        `;
+        
+        listaDiv.appendChild(produtoDiv);
+    });
+}
+
+function atualizarUltimasVendas() {
+    const vendasDiv = document.getElementById('ultimasVendas');
+    
+    if (historicoVendas.length === 0) {
+        vendasDiv.innerHTML = '<p style="color: #999; text-align: center;">Nenhuma venda realizada</p>';
+        return;
+    }
+    
+    vendasDiv.innerHTML = '';
+    historicoVendas.slice(0, 5).forEach(venda => {
+        const vendaDiv = document.createElement('div');
+        vendaDiv.className = 'venda-item';
+        
+        vendaDiv.innerHTML = `
+            <div>
+                <strong>${venda.produtoNome}</strong><br>
+                ${venda.quantidade}x ${venda.precoUnitario.toFixed(2)}€ = ${venda.valor.toFixed(2)}€
+                <div class="venda-data">${venda.data}</div>
+            </div>
+        `;
+        
+        vendasDiv.appendChild(vendaDiv);
+    });
+}
+
+function atualizarResumo() {
+    document.getElementById('caixa').innerText = `${caixa.toFixed(2)} €`;
+    document.getElementById('totalProdutos').innerText = produtos.length;
+    document.getElementById('totalVendas').innerText = totalVendasRealizadas;
+    document.getElementById('itensVendidos').innerText = itensVendidosTotal;
+    
+    const ticketMedio = totalVendasRealizadas > 0 ? (caixa / totalVendasRealizadas).toFixed(2) : 0;
+    document.getElementById('valorMedio').innerText = `${ticketMedio} €`;
+}
+
+function atualizarTudo() {
+    atualizarListaProdutos();
+    atualizarSelectProdutos();
+    atualizarUltimasVendas();
+    atualizarResumo();
+}
+
+// Inicializar
+carregarDados();
+
+// Autosalvar a cada 30 segundos
+setInterval(salvarDados, 30000);
+</script>
+
+</body>
+</html>
